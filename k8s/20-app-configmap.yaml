@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: petclinic
+data:
+  SPRING_PROFILES_ACTIVE: mysql
+  SPRING_SQL_INIT_MODE: always
+  MYSQL_URL: jdbc:mysql://mysql:3306/petclinic

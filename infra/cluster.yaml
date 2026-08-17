@@ -1,0 +1,47 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: petclinic-eks
+  region: ap-northeast-2
+  version: "1.34"
+
+iam:
+  withOIDC: true
+
+availabilityZones:
+  - ap-northeast-2a
+  - ap-northeast-2c
+
+vpc:
+  cidr: "10.0.0.0/16"
+  nat:
+    gateway: Single
+  clusterEndpoints:
+    publicAccess: true
+    privateAccess: true
+
+managedNodeGroups:
+  - name: ng-app
+    instanceType: t3.large
+    desiredCapacity: 3
+    minSize: 3
+    maxSize: 5
+    volumeSize: 30
+    privateNetworking: true
+    iam:
+      withAddonPolicies:
+        imageBuilder: true
+        albIngress: true
+        ebs: true
+
+addons:
+  - name: vpc-cni
+    configurationValues: |-
+      enableNetworkPolicy: "true"
+      nodeAgent:
+        enablePolicyEventLogs: "true"
+  - name: coredns
+  - name: kube-proxy
+  - name: metrics-server
+
